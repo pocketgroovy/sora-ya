@@ -1,0 +1,131 @@
+openapi: 3.0.3
+info:
+  title: Sora-ya Content API
+  version: 1.0.0
+  description: Multi-language content management and service information endpoints
+
+paths:
+  /api/content:
+    get:
+      summary: Get website content by keys
+      parameters:
+        - name: keys
+          in: query
+          required: true
+          schema:
+            type: array
+            items:
+              type: string
+          description: Content keys to retrieve (e.g., homepage.hero.title)
+        - name: lang
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+      responses:
+        '200':
+          description: Content retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+                example:
+                  "homepage.hero.title": "Professional Software Development Services"
+                  "homepage.hero.subtitle": "Expert solutions for your business needs"
+
+  /api/services:
+    get:
+      summary: Get company service offerings
+      parameters:
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+          description: Filter for featured services only
+        - name: lang
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+      responses:
+        '200':
+          description: Services retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Service'
+
+  /api/services/{id}:
+    get:
+      summary: Get service details by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: lang
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+      responses:
+        '200':
+          description: Service details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetail'
+        '404':
+          description: Service not found
+
+components:
+  schemas:
+    Service:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        serviceCode:
+          type: string
+        name:
+          type: string
+          description: Localized service name
+        shortDescription:
+          type: string
+          description: Localized brief description
+        startingPrice:
+          type: number
+          format: decimal
+        currency:
+          type: string
+        isFeatured:
+          type: boolean
+        imageUrl:
+          type: string
+          format: uri
+        displayOrder:
+          type: integer
+
+    ServiceDetail:
+      allOf:
+        - $ref: '#/components/schemas/Service'
+        - type: object
+          properties:
+            description:
+              type: string
+              description: Localized full description
+            features:
+              type: array
+              items:
+                type: string
+              description: Localized feature list

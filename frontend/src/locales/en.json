@@ -1,0 +1,225 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "ok": "OK",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "close": "Close",
+    "back": "Back",
+    "goHome": "Go Home",
+    "goBack": "Go Back",
+    "readMore": "Read More",
+    "learnMore": "Learn More",
+    "getStarted": "Get Started",
+    "contactUs": "Contact Us",
+    "offlineNotice": "You are currently offline"
+  },
+
+  "company": {
+    "name": "Sora-ya",
+    "tagline": "Software Development & IT Consulting",
+    "description": "We provide comprehensive software development and IT consulting services to help your business thrive in the digital age."
+  },
+
+  "navigation": {
+    "home": "Home",
+    "services": "Services",
+    "products": "Products",
+    "consultation": "Consultation",
+    "about": "About",
+    "contact": "Contact"
+  },
+
+  "pages": {
+    "home": "Home",
+    "services": "Services",
+    "products": "Products",
+    "consultation": "Consultation",
+    "about": "About",
+    "contact": "Contact",
+    "page not found": "Page Not Found"
+  },
+
+  "meta": {
+    "description": "Sora-ya provides professional software development and IT consulting services. Expert web development, mobile apps, and system integration solutions."
+  },
+
+  "home": {
+    "hero": {
+      "title": "Transform Your Business with Expert Software Solutions",
+      "subtitle": "We deliver cutting-edge software development and IT consulting services that drive growth and innovation.",
+      "cta": "Start Your Project",
+      "learnMore": "Learn More"
+    },
+    "features": {
+      "title": "Why Choose Sora-ya",
+      "expertise": {
+        "title": "Expert Team",
+        "description": "Our experienced developers and consultants bring years of industry knowledge."
+      },
+      "quality": {
+        "title": "Quality Driven",
+        "description": "We maintain the highest standards in code quality and project delivery."
+      },
+      "support": {
+        "title": "24/7 Support",
+        "description": "Comprehensive support and maintenance for all our solutions."
+      },
+      "innovation": {
+        "title": "Innovation First",
+        "description": "We leverage the latest technologies to create future-ready solutions."
+      }
+    },
+    "services": {
+      "title": "Our Services",
+      "subtitle": "Comprehensive solutions for your digital transformation"
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "subtitle": "Let's discuss how we can help transform your business with our expert solutions.",
+      "button": "Schedule Consultation"
+    }
+  },
+
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Comprehensive software development and IT consulting solutions",
+    "webDevelopment": "Web Development",
+    "mobileDevelopment": "Mobile Development",
+    "systemIntegration": "System Integration",
+    "consulting": "IT Consulting",
+    "search": "Search services...",
+    "allCategories": "All Categories",
+    "inquire": "Inquire About This Service",
+    "moreInfo": "More Information",
+    "noResults": "No services found matching your criteria."
+  },
+
+  "products": {
+    "title": "Our Products",
+    "subtitle": "Ready-to-use software solutions for your business",
+    "search": "Search products...",
+    "allCategories": "All Categories",
+    "sortBy": "Sort by",
+    "sortByName": "Name",
+    "sortByPrice": "Price",
+    "sortByPopularity": "Popularity",
+    "sortByNewest": "Newest",
+    "priceRange": "Price Range",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "inquire": "Inquire About This Product",
+    "moreDetails": "More Details",
+    "noResults": "No products found matching your criteria."
+  },
+
+  "consultation": {
+    "title": "Schedule a Consultation",
+    "subtitle": "Let's discuss your project requirements and how we can help you succeed.",
+    "submit": "Submit Request",
+    "submitting": "Submitting...",
+    "success": {
+      "title": "Thank You!",
+      "message": "Your consultation request has been submitted successfully.",
+      "followUp": "We'll get back to you within 24 hours to schedule your consultation."
+    },
+    "submitError": "Failed to submit consultation request. Please try again.",
+    "termsLink": "Terms of Service",
+    "prefill": {
+      "productInquiry": "Product inquiry"
+    },
+    "steps": {
+      "personal": "Personal Info",
+      "details": "Project Details",
+      "additional": "Additional Info"
+    },
+    "fields": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phone": "Phone",
+      "company": "Company",
+      "position": "Position",
+      "serviceType": "Service Type",
+      "consultationType": "Consultation Type",
+      "budget": "Budget Range",
+      "timeline": "Timeline",
+      "description": "Project Description",
+      "preferredContact": "Preferred Contact Method",
+      "preferredTime": "Preferred Time",
+      "agreedToTerms": "I agree to the Terms of Service",
+      "subscribeNewsletter": "Subscribe to our newsletter for updates"
+    },
+    "types": {
+      "general": "General Consultation",
+      "technical": "Technical Review",
+      "project": "Project Planning",
+      "maintenance": "Maintenance & Support"
+    },
+    "budget": {
+      "notSure": "Not sure yet",
+      "under10k": "Under $10,000",
+      "10k50k": "$10,000 - $50,000",
+      "50k100k": "$50,000 - $100,000",
+      "over100k": "Over $100,000"
+    },
+    "timeline": {
+      "notSure": "Not sure yet",
+      "asap": "ASAP",
+      "1to3months": "1-3 months",
+      "3to6months": "3-6 months",
+      "6monthsPlus": "6+ months"
+    },
+    "contact": {
+      "email": "Email",
+      "phone": "Phone",
+      "video": "Video Call"
+    },
+    "time": {
+      "noPreference": "No preference",
+      "morning": "Morning (9AM-12PM)",
+      "afternoon": "Afternoon (12PM-5PM)",
+      "evening": "Evening (5PM-8PM)"
+    },
+    "placeholders": {
+      "description": "Please describe your project requirements, goals, and any specific challenges you're facing..."
+    }
+  },
+
+  "validation": {
+    "required": "This field is required",
+    "invalidEmail": "Please enter a valid email address",
+    "minLength": "Must be at least {min} characters long",
+    "mustAcceptTerms": "You must accept the terms of service to continue"
+  },
+
+  "errors": {
+    "pageNotFound": "Page Not Found",
+    "pageNotFoundMessage": "The page you're looking for doesn't exist or has been moved.",
+    "networkError": "Network error. Please check your connection.",
+    "serverError": "Server error. Please try again later.",
+    "languageChangeError": "Failed to change language. Please try again."
+  },
+
+  "footer": {
+    "company": "Company",
+    "services": "Services",
+    "contact": "Contact",
+    "followUs": "Follow Us",
+    "allRightsReserved": "All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
+  }
+}

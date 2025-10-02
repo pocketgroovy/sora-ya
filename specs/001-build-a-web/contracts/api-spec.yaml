@@ -1,0 +1,815 @@
+openapi: 3.0.3
+info:
+  title: Sora-ya Corporate Website API
+  description: REST API for corporate website with e-commerce functionality
+  version: 1.0.0
+  contact:
+    name: Sora-ya Development Team
+    email: dev@sora-ya.com
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Development server
+  - url: https://api.sora-ya.com/v1
+    description: Production server
+
+paths:
+  # Authentication endpoints
+  /auth/login:
+    post:
+      summary: User login via social providers
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Authentication failed
+
+  /auth/logout:
+    post:
+      summary: User logout
+      tags: [Authentication]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logout successful
+
+  # User management
+  /users/profile:
+    get:
+      summary: Get current user profile
+      tags: [Users]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User profile data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+
+    put:
+      summary: Update user profile
+      tags: [Users]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserProfile'
+      responses:
+        '200':
+          description: Profile updated successfully
+
+  # Product catalog
+  /products:
+    get:
+      summary: List products with filtering and pagination
+      tags: [Products]
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [software_tools, digital_resources, consulting_packages]
+        - name: language
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of products
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+
+  /products/{productId}:
+    get:
+      summary: Get product details
+      tags: [Products]
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: language
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+      responses:
+        '200':
+          description: Product details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404':
+          description: Product not found
+
+  # Shopping cart
+  /cart:
+    get:
+      summary: Get current user's cart
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Shopping cart contents
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+
+    post:
+      summary: Add item to cart
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddToCartRequest'
+      responses:
+        '200':
+          description: Item added to cart
+        '400':
+          description: Invalid request or insufficient inventory
+
+  /cart/items/{itemId}:
+    put:
+      summary: Update cart item quantity
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCartItemRequest'
+      responses:
+        '200':
+          description: Cart item updated
+
+    delete:
+      summary: Remove item from cart
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Item removed from cart
+
+  # Orders
+  /orders:
+    get:
+      summary: Get user's order history
+      tags: [Orders]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: List of orders
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+
+    post:
+      summary: Create new order from cart
+      tags: [Orders]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201':
+          description: Order created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Invalid order data or insufficient inventory
+
+  /orders/{orderId}:
+    get:
+      summary: Get order details
+      tags: [Orders]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: Order not found
+
+  # Payment processing
+  /payments/process:
+    post:
+      summary: Process payment for order
+      tags: [Payments]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequest'
+      responses:
+        '200':
+          description: Payment processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+        '400':
+          description: Payment failed
+
+  # Services
+  /services:
+    get:
+      summary: List company services
+      tags: [Services]
+      parameters:
+        - name: language
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [software_development, it_consulting]
+      responses:
+        '200':
+          description: List of services
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceList'
+
+  /services/{serviceId}:
+    get:
+      summary: Get service details
+      tags: [Services]
+      parameters:
+        - name: serviceId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: language
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+      responses:
+        '200':
+          description: Service details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+
+  # Consultation requests
+  /consultations:
+    post:
+      summary: Submit consultation request
+      tags: [Consultations]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultationRequest'
+      responses:
+        '201':
+          description: Consultation request submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultationResponse'
+
+  # Content management
+  /content/{contentKey}:
+    get:
+      summary: Get localized content
+      tags: [Content]
+      parameters:
+        - name: contentKey
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: language
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+      responses:
+        '200':
+          description: Content data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+
+  # Admin endpoints
+  /admin/orders:
+    get:
+      summary: List all orders (admin)
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of orders
+        '403':
+          description: Insufficient permissions
+
+  /admin/consultations:
+    get:
+      summary: List consultation requests (admin)
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of consultation requests
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - provider
+        - token
+      properties:
+        provider:
+          type: string
+          enum: [google, facebook, linkedin]
+        token:
+          type: string
+        preferred_language:
+          type: string
+          enum: [en, ja, nl]
+          default: en
+
+    AuthResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+          default: Bearer
+        expires_in:
+          type: integer
+        user:
+          $ref: '#/components/schemas/User'
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        preferred_language:
+          type: string
+          enum: [en, ja, nl]
+        created_at:
+          type: string
+          format: date-time
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        company:
+          type: string
+        phone:
+          type: string
+        country:
+          type: string
+        preferred_language:
+          type: string
+
+    UpdateUserProfile:
+      type: object
+      properties:
+        first_name:
+          type: string
+        last_name:
+          type: string
+        company:
+          type: string
+        phone:
+          type: string
+        country:
+          type: string
+        preferred_language:
+          type: string
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+        sku:
+          type: string
+        name:
+          type: string
+        short_description:
+          type: string
+        full_description:
+          type: string
+        price_cents:
+          type: integer
+        currency:
+          type: string
+        category:
+          type: string
+        inventory_quantity:
+          type: integer
+        features:
+          type: array
+          items:
+            type: string
+        is_active:
+          type: boolean
+
+    ProductList:
+      type: object
+      properties:
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    Cart:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+        total_amount_cents:
+          type: integer
+        currency:
+          type: string
+
+    CartItem:
+      type: object
+      properties:
+        id:
+          type: string
+        product:
+          $ref: '#/components/schemas/Product'
+        quantity:
+          type: integer
+        unit_price_cents:
+          type: integer
+        total_price_cents:
+          type: integer
+
+    AddToCartRequest:
+      type: object
+      required:
+        - product_id
+        - quantity
+      properties:
+        product_id:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+
+    UpdateCartItemRequest:
+      type: object
+      required:
+        - quantity
+      properties:
+        quantity:
+          type: integer
+          minimum: 0
+
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        order_number:
+          type: string
+        status:
+          type: string
+          enum: [pending, paid, processing, completed, cancelled, refunded]
+        total_amount_cents:
+          type: integer
+        currency:
+          type: string
+        payment_method:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+        billing_address:
+          $ref: '#/components/schemas/Address'
+        created_at:
+          type: string
+          format: date-time
+
+    OrderItem:
+      type: object
+      properties:
+        id:
+          type: string
+        product:
+          $ref: '#/components/schemas/Product'
+        quantity:
+          type: integer
+        unit_price_cents:
+          type: integer
+        total_price_cents:
+          type: integer
+
+    OrderList:
+      type: object
+      properties:
+        orders:
+          type: array
+          items:
+            $ref: '#/components/schemas/Order'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    CreateOrderRequest:
+      type: object
+      required:
+        - billing_address
+      properties:
+        billing_address:
+          $ref: '#/components/schemas/Address'
+
+    Address:
+      type: object
+      required:
+        - street
+        - city
+        - country
+        - postal_code
+      properties:
+        street:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        postal_code:
+          type: string
+
+    PaymentRequest:
+      type: object
+      required:
+        - order_id
+        - payment_method
+      properties:
+        order_id:
+          type: string
+        payment_method:
+          type: string
+          enum: [stripe_card, paypal, bank_transfer]
+        payment_details:
+          type: object
+
+    PaymentResponse:
+      type: object
+      properties:
+        payment_id:
+          type: string
+        status:
+          type: string
+          enum: [completed, failed, pending]
+        redirect_url:
+          type: string
+
+    Service:
+      type: object
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        short_description:
+          type: string
+        full_description:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        pricing_info:
+          type: object
+        category:
+          type: string
+
+    ServiceList:
+      type: object
+      properties:
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/Service'
+
+    ConsultationRequest:
+      type: object
+      required:
+        - contact_name
+        - contact_email
+        - project_description
+      properties:
+        service_id:
+          type: string
+        contact_name:
+          type: string
+        contact_email:
+          type: string
+        contact_phone:
+          type: string
+        company:
+          type: string
+        project_title:
+          type: string
+        project_description:
+          type: string
+        budget_range:
+          type: string
+        timeline:
+          type: string
+        preferred_contact_method:
+          type: string
+          enum: [email, phone, video_call]
+
+    ConsultationResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    Content:
+      type: object
+      properties:
+        key:
+          type: string
+        title:
+          type: string
+        body:
+          type: string
+        meta_data:
+          type: object
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_pages:
+          type: integer
+        total_items:
+          type: integer
+        has_next:
+          type: boolean
+        has_previous:
+          type: boolean
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        details:
+          type: object

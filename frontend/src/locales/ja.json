@@ -1,0 +1,225 @@
+{
+  "common": {
+    "loading": "読み込み中...",
+    "error": "エラー",
+    "success": "成功",
+    "cancel": "キャンセル",
+    "ok": "OK",
+    "yes": "はい",
+    "no": "いいえ",
+    "save": "保存",
+    "edit": "編集",
+    "delete": "削除",
+    "search": "検索",
+    "filter": "フィルター",
+    "sort": "並び替え",
+    "next": "次へ",
+    "previous": "前へ",
+    "submit": "送信",
+    "close": "閉じる",
+    "back": "戻る",
+    "goHome": "ホームへ",
+    "goBack": "戻る",
+    "readMore": "続きを読む",
+    "learnMore": "詳細を見る",
+    "getStarted": "開始する",
+    "contactUs": "お問い合わせ",
+    "offlineNotice": "現在オフラインです"
+  },
+
+  "company": {
+    "name": "Sora-ya（そらや）",
+    "tagline": "ソフトウェア開発・ITコンサルティング",
+    "description": "デジタル時代でビジネスを成功させるための包括的なソフトウェア開発とITコンサルティングサービスを提供しています。"
+  },
+
+  "navigation": {
+    "home": "ホーム",
+    "services": "サービス",
+    "products": "製品",
+    "consultation": "相談",
+    "about": "会社概要",
+    "contact": "お問い合わせ"
+  },
+
+  "pages": {
+    "home": "ホーム",
+    "services": "サービス",
+    "products": "製品",
+    "consultation": "相談",
+    "about": "会社概要",
+    "contact": "お問い合わせ",
+    "page not found": "ページが見つかりません"
+  },
+
+  "meta": {
+    "description": "Sora-yaは、プロフェッショナルなソフトウェア開発とITコンサルティングサービスを提供しています。ウェブ開発、モバイルアプリ、システム統合ソリューションの専門家です。"
+  },
+
+  "home": {
+    "hero": {
+      "title": "専門的なソフトウェアソリューションでビジネスを変革",
+      "subtitle": "成長とイノベーションを推進する最先端のソフトウェア開発とITコンサルティングサービスを提供します。",
+      "cta": "プロジェクトを開始",
+      "learnMore": "詳細を見る"
+    },
+    "features": {
+      "title": "Sora-yaを選ぶ理由",
+      "expertise": {
+        "title": "専門チーム",
+        "description": "経験豊富な開発者とコンサルタントが豊富な業界知識をもたらします。"
+      },
+      "quality": {
+        "title": "品質重視",
+        "description": "コード品質とプロジェクト提供において最高水準を維持しています。"
+      },
+      "support": {
+        "title": "24時間サポート",
+        "description": "全てのソリューションに対する包括的なサポートとメンテナンス。"
+      },
+      "innovation": {
+        "title": "イノベーション第一",
+        "description": "未来に対応したソリューションを作るために最新技術を活用します。"
+      }
+    },
+    "services": {
+      "title": "私たちのサービス",
+      "subtitle": "デジタル変革のための包括的ソリューション"
+    },
+    "cta": {
+      "title": "始める準備はできましたか？",
+      "subtitle": "私たちの専門的なソリューションでビジネスを変革する方法について話し合いましょう。",
+      "button": "相談予約"
+    }
+  },
+
+  "services": {
+    "title": "私たちのサービス",
+    "subtitle": "包括的なソフトウェア開発とITコンサルティングソリューション",
+    "webDevelopment": "ウェブ開発",
+    "mobileDevelopment": "モバイル開発",
+    "systemIntegration": "システム統合",
+    "consulting": "ITコンサルティング",
+    "search": "サービスを検索...",
+    "allCategories": "全カテゴリー",
+    "inquire": "このサービスについて問い合わせ",
+    "moreInfo": "詳細情報",
+    "noResults": "条件に一致するサービスが見つかりませんでした。"
+  },
+
+  "products": {
+    "title": "私たちの製品",
+    "subtitle": "ビジネス向けの即利用可能なソフトウェアソリューション",
+    "search": "製品を検索...",
+    "allCategories": "全カテゴリー",
+    "sortBy": "並び替え",
+    "sortByName": "名前",
+    "sortByPrice": "価格",
+    "sortByPopularity": "人気",
+    "sortByNewest": "最新",
+    "priceRange": "価格帯",
+    "inStock": "在庫あり",
+    "outOfStock": "在庫なし",
+    "inquire": "この製品について問い合わせ",
+    "moreDetails": "詳細",
+    "noResults": "条件に一致する製品が見つかりませんでした。"
+  },
+
+  "consultation": {
+    "title": "相談予約",
+    "subtitle": "プロジェクト要件と私たちがどのようにお手伝いできるかについて話し合いましょう。",
+    "submit": "リクエスト送信",
+    "submitting": "送信中...",
+    "success": {
+      "title": "ありがとうございます！",
+      "message": "相談リクエストが正常に送信されました。",
+      "followUp": "24時間以内に相談スケジュールについてご連絡いたします。"
+    },
+    "submitError": "相談リクエストの送信に失敗しました。もう一度お試しください。",
+    "termsLink": "利用規約",
+    "prefill": {
+      "productInquiry": "製品に関するお問い合わせ"
+    },
+    "steps": {
+      "personal": "個人情報",
+      "details": "プロジェクト詳細",
+      "additional": "追加情報"
+    },
+    "fields": {
+      "firstName": "名",
+      "lastName": "姓",
+      "email": "メールアドレス",
+      "phone": "電話番号",
+      "company": "会社名",
+      "position": "役職",
+      "serviceType": "サービス種類",
+      "consultationType": "相談種類",
+      "budget": "予算範囲",
+      "timeline": "タイムライン",
+      "description": "プロジェクト説明",
+      "preferredContact": "希望連絡方法",
+      "preferredTime": "希望時間",
+      "agreedToTerms": "利用規約に同意します",
+      "subscribeNewsletter": "更新情報のニュースレターを購読する"
+    },
+    "types": {
+      "general": "一般相談",
+      "technical": "技術レビュー",
+      "project": "プロジェクト計画",
+      "maintenance": "メンテナンス・サポート"
+    },
+    "budget": {
+      "notSure": "まだ未定",
+      "under10k": "10,000ドル未満",
+      "10k50k": "10,000 - 50,000ドル",
+      "50k100k": "50,000 - 100,000ドル",
+      "over100k": "100,000ドル以上"
+    },
+    "timeline": {
+      "notSure": "まだ未定",
+      "asap": "可能な限り早く",
+      "1to3months": "1-3ヶ月",
+      "3to6months": "3-6ヶ月",
+      "6monthsPlus": "6ヶ月以上"
+    },
+    "contact": {
+      "email": "メール",
+      "phone": "電話",
+      "video": "ビデオ通話"
+    },
+    "time": {
+      "noPreference": "特に希望なし",
+      "morning": "午前（9時-12時）",
+      "afternoon": "午後（12時-17時）",
+      "evening": "夕方（17時-20時）"
+    },
+    "placeholders": {
+      "description": "プロジェクトの要件、目標、直面している具体的な課題について説明してください..."
+    }
+  },
+
+  "validation": {
+    "required": "この項目は必須です",
+    "invalidEmail": "有効なメールアドレスを入力してください",
+    "minLength": "最低{min}文字入力してください",
+    "mustAcceptTerms": "続行するには利用規約に同意する必要があります"
+  },
+
+  "errors": {
+    "pageNotFound": "ページが見つかりません",
+    "pageNotFoundMessage": "お探しのページは存在しないか、移動されました。",
+    "networkError": "ネットワークエラー。接続を確認してください。",
+    "serverError": "サーバーエラー。しばらくしてからもう一度お試しください。",
+    "languageChangeError": "言語の変更に失敗しました。もう一度お試しください。"
+  },
+
+  "footer": {
+    "company": "会社",
+    "services": "サービス",
+    "contact": "お問い合わせ",
+    "followUs": "フォロー",
+    "allRightsReserved": "全著作権所有。",
+    "privacyPolicy": "プライバシーポリシー",
+    "termsOfService": "利用規約"
+  }
+}

@@ -1,0 +1,170 @@
+openapi: 3.0.3
+info:
+  title: Sora-ya Consultation API
+  version: 1.0.0
+  description: Service consultation request and management endpoints
+
+paths:
+  /api/consultations:
+    post:
+      summary: Submit consultation request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - firstName
+                - lastName
+                - email
+                - serviceType
+                - projectDescription
+              properties:
+                firstName:
+                  type: string
+                  minLength: 2
+                lastName:
+                  type: string
+                  minLength: 2
+                email:
+                  type: string
+                  format: email
+                company:
+                  type: string
+                phone:
+                  type: string
+                serviceType:
+                  type: string
+                  enum: [SOFTWARE_DEVELOPMENT, IT_CONSULTING, CUSTOM_SOLUTION]
+                projectDescription:
+                  type: string
+                  minLength: 50
+                budgetRange:
+                  type: string
+                  enum: [UNDER_10K, 10K_50K, 50K_100K, OVER_100K]
+                timeline:
+                  type: string
+                preferredLanguage:
+                  type: string
+                  enum: [EN, JA, NL]
+                  default: EN
+      responses:
+        '201':
+          description: Consultation request submitted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  message:
+                    type: string
+                  estimatedResponse:
+                    type: string
+                    description: Expected response timeframe
+        '400':
+          description: Invalid request data
+
+    get:
+      summary: Get user's consultation requests
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [NEW, CONTACTED, IN_PROGRESS, COMPLETED, CLOSED]
+      responses:
+        '200':
+          description: Consultation requests retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConsultationRequest'
+        '401':
+          description: Authentication required
+
+  /api/consultations/{id}:
+    get:
+      summary: Get consultation request details
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Consultation request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultationRequestDetail'
+        '401':
+          description: Authentication required
+        '403':
+          description: Access denied
+        '404':
+          description: Consultation request not found
+
+components:
+  schemas:
+    ConsultationRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        company:
+          type: string
+        serviceType:
+          type: string
+          enum: [SOFTWARE_DEVELOPMENT, IT_CONSULTING, CUSTOM_SOLUTION]
+        budgetRange:
+          type: string
+          enum: [UNDER_10K, 10K_50K, 50K_100K, OVER_100K]
+        status:
+          type: string
+          enum: [NEW, CONTACTED, IN_PROGRESS, COMPLETED, CLOSED]
+        preferredLanguage:
+          type: string
+          enum: [EN, JA, NL]
+        createdAt:
+          type: string
+          format: date-time
+
+    ConsultationRequestDetail:
+      allOf:
+        - $ref: '#/components/schemas/ConsultationRequest'
+        - type: object
+          properties:
+            phone:
+              type: string
+            projectDescription:
+              type: string
+            timeline:
+              type: string
+            updatedAt:
+              type: string
+              format: date-time
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

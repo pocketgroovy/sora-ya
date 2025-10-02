@@ -1,0 +1,157 @@
+openapi: 3.0.3
+info:
+  title: Sora-ya Products API
+  version: 1.0.0
+  description: E-commerce product management and catalog endpoints
+
+paths:
+  /api/products:
+    get:
+      summary: List products with filtering and pagination
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [SOFTWARE_TOOLS, DIGITAL_RESOURCES, CONSULTING_PACKAGES]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: lang
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+      responses:
+        '200':
+          description: Product list retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  products:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Product'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+  /api/products/{id}:
+    get:
+      summary: Get product details by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: lang
+          in: query
+          schema:
+            type: string
+            enum: [en, ja, nl]
+            default: en
+      responses:
+        '200':
+          description: Product details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404':
+          description: Product not found
+
+  /api/products/{id}/inventory:
+    get:
+      summary: Check product inventory availability
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Inventory information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  productId:
+                    type: string
+                    format: uuid
+                  available:
+                    type: integer
+                  inStock:
+                    type: boolean
+
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        sku:
+          type: string
+        name:
+          type: string
+          description: Localized product name
+        description:
+          type: string
+          description: Localized product description
+        price:
+          type: number
+          format: decimal
+        currency:
+          type: string
+          default: USD
+        category:
+          type: string
+          enum: [SOFTWARE_TOOLS, DIGITAL_RESOURCES, CONSULTING_PACKAGES]
+        inventoryCount:
+          type: integer
+        imageUrl:
+          type: string
+          format: uri
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        totalPages:
+          type: integer
+        hasNext:
+          type: boolean
+        hasPrev:
+          type: boolean

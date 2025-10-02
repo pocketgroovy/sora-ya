@@ -264,7 +264,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 For support and questions:
 
-- **Email**: info@sora-ya.com
+- **Email**: info@pocketgroovy.com
 - **Issues**: [GitHub Issues](../../issues)
 
 ## 🏗 Architecture
@@ -293,5 +293,3 @@ For support and questions:
 ```
 
 ---
-
-**Made with ❤️ for modern web development**
